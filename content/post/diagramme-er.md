@@ -51,6 +51,10 @@ Ce diagramme ER du projet de ventes de garage démontre les relations des régio
 
 #### Code :
 
+Lecture d'un lien : A ||--o{ B signifie qu'un A est lié à zéro ou plusieurs B, et que chaque B est lié à exactement un A. Symboles : || exactement un, |o zéro ou un, o{ zéro ou plusieurs, |{ un ou plusieurs. Un trait plein (--) indique une relation identifiante (la clé étrangère fait partie de la clé primaire); un pointillé (..), une relation non identifiante.
+
+L'étiquette de chaque lien décrit la relation. Les clés étrangères, qui suivent toutes la convention Id (ex. ItemId, BuyerUserId, AssignedByUserId), figurent dans la colonne « Référence » des tableaux.
+
 ```mermaid
 erDiagram
     Region ||--o{ RegionPostalCodePrefix : "couvre"

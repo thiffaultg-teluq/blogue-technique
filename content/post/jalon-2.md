@@ -129,3 +129,37 @@ Mais avec **REACT** plutôt que les composants soient des "objets avec de l'hér
 Ayant dans mon passé, travaillé avec Wordpress en programation fonctionnelle. J'étais appelé à faire des composants réutilisables. Malgré, les avantages de l'OOP, avec un brin de nostalgie, j'ai le désire de rechausser mes vieux souliers et d'essayer cette méthode!
 
 Bref, toutes ces raisons confirment mon choix initial
+
+---
+
+## Partie 2
+
+Cette deuxième partie répondra aux questions suivantes :
+
+- quelle obstacle concret avez-vous rencontré et comment l'avez-vous résolu?
+
+### Stripe
+
+Comme je m'étais engagé à utiliser **Stripe**, comme api pour les transactions. J'ai fait plusieurs recherches sur internet, sur comment utiliser la solution dans un projet, mais sans véritable résultat concret.
+
+Je me suis donc tourner vers Claude. Ma première question était à propos du panier et des commandes, à savoir si les champs contenus étaient suffisant et adéquat pour le projet. J'ai posé la question, puisque je n'ai pas beaucoup d'expérience avec ce type de projet et je voulais m'assurer d'avoir tous les champs suceptibles d'être importants.
+
+C'est avec cette question, que Claude a enchainé avec la question de Stripe et les principes à respecter :
+
+1. Aucune donnée de carte dans votre base. Le paiement se fait sur la page hébergée par Stripe (Stripe Checkout). Vous ne gardez que les identifiants Stripe (cs*..., pi*..., re\_...). Ça vous évite les obligations PCI.
+2. Montants en cents (INTEGER). Stripe compte en cents, et ça va avec votre Item.Price. Remplacez donc les DECIMAL par des entiers.
+3. Le webhook décide. La page de retour après le paiement (success_url) ne prouve pas que le paiement a réussi. Le statut ne change que lorsque l'événement checkout.session.completed arrive par le webhook.
+   4.Chaque événement n'est traité qu'une fois. Stripe peut envoyer le même webhook plusieurs fois. On garde la trace de chaque événement reçu pour ne pas le traiter deux fois.
+4. Montants figés. Les taxes et le total sont calculés et enregistrés au moment du paiement. S'ils changent plus tard, les paiements déjà faits restent exacts
+
+À ce jour, je comprends le rôle en général de chacune des tables ajoutées, mais je dois me pencher pour assimiler le concept de webhook en arrière et ses actions. Je dois également me renseigner sur les "check" comme contrainte que Claude m'a conseillé.
+
+### Diagramme ER
+
+À la deuxième question du jalon 2 où nous devions présentés le schéma de données : décrire les tables, leurs champs et leurs **relations**, dans le **dépôt**.
+
+J'ai l'habitude de créer des shémas de données pour différents projets dans mon travail. Une étape cruciale est la modélisation du schéma. Habituellement, j'utilise soit Microsoft Visio ou LucidChart. Mais dans ce projet, je ne pouvais utiliser ni l'un ni l'autre. C'est en consultant Claude, à propos de ce problème, que j'ai pu connaître l'existance du **diagramme ER**.
+
+Honnêtement, je suis tombé en amour avec ce diagramme. Plus besoin de se battre avec les connecteurs, les boîtes (taille, charactères, couleur) etc. Il ne répond peut-être pas exctement au même besoin, j'en conviens, mais je suis convaincu qu'il facilite la communication entre les différents partis et qu'il convient à au moins 80% des besoins. Si les développeurs ont davantage de questions (liaison des clés), ils peuvent se référer aux tables.
+
+Bref, Claude a été présent pour résoudre les pépins que j'ai eu pendant ce jalon!
