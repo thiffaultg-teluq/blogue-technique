@@ -1,13 +1,14 @@
 ﻿+++
 date = '2026-12-11T20:45:00-05:00'
-draft = true
+draft = false
 title = 'Les diagrammes ER : mon coup de cœur'
 tags = [
     "diagramme-er",
     "mermaid",
     "github",
     "base-de-donnees",
-    "documentation"
+    "documentation",
+    "jalon-2"
 ]
 summary = "Dans cette publication, je présente ma découverte des diagrammes ER avec Mermaid."
 thumbnail = "images/diagramme-er.png"
