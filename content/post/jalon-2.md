@@ -163,3 +163,13 @@ J'ai l'habitude de créer des shémas de données pour différents projets dans 
 Honnêtement, je suis tombé en amour avec ce diagramme. Plus besoin de se battre avec les connecteurs, les boîtes (taille, charactères, couleur) etc. Il ne répond peut-être pas exctement au même besoin, j'en conviens, mais je suis convaincu qu'il facilite la communication entre les différents partis et qu'il convient à au moins 80% des besoins. Si les développeurs ont davantage de questions (liaison des clés), ils peuvent se référer aux tables.
 
 Bref, Claude a été présent pour résoudre les pépins que j'ai eu pendant ce jalon!
+
+## Partie 3
+
+Cette troisième et dernière partie répondra à la question suivante :
+
+- qu'est-ce que votre schéma de données révèle de votre compréhension du domaine?
+
+Je crois avoir englobé l'essentiel, sans avoir été dans l'excès. Effectivement, le schéma de données contient les utilisateurs, les marchands, les ventes de garage, les rôles/permissions, le panier et Stripe.
+
+J'ai été tenté d'ajouter différents "ajouts". Par exemple, l'option d'ajouter des items/vendeurs en favoris, des notifications, clavardages. Mais je m'en suis tenu à la base.
