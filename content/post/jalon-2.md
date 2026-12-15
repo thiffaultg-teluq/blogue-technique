@@ -10,7 +10,7 @@ tags = [
     "FASTAPI",
     "REACT"    
 ]
-summary = "Dans cette publication, je présenterai les utilisateurs de l'application et quels problèmes elle corrigera"
+summary = "Dans cette publication, je présenterai les choix architecturaux choisis, les difficultés rencontrées et ma compréhension du domaines de données via le schéma de données."
 thumbnail = "images/vision.svg"
 +++
 
